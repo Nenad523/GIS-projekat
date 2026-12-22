@@ -4,7 +4,7 @@ import psycopg2
 app = Flask(__name__, static_folder="static")
 
 # Podaci za povezivanje na bazu (isti kao u docker-compose.yml)
-DB = dict(host="localhost", port=5432, dbname="parkovi",
+DB = dict(host="localhost", port=5433, dbname="parkovi",
           user="student", password="student123")
 
 
