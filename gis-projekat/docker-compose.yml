@@ -1,0 +1,26 @@
+services:
+  gis:
+    image: postgis/postgis:16-3.4
+    container_name: gis
+    environment:
+      POSTGRES_USER: student
+      POSTGRES_PASSWORD: student123
+      POSTGRES_DB: parkovi
+    ports:
+      - "5433:5432"
+    volumes:
+      - gis_podaci:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      - gis
+
+volumes:
+  gis_podaci:
